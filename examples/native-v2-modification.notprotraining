@@ -1,0 +1,68 @@
+{
+  "format": "notpro.training",
+  "version": 2,
+  "kind": "routine",
+  "activities": [
+    {
+      "id": 1,
+      "name": "Example tempo squat",
+      "aliases": [],
+      "category": "strength",
+      "equipment": [],
+      "primaryMuscles": [],
+      "secondaryMuscles": [],
+      "movementPatterns": [],
+      "trackingMetrics": [
+        "reps"
+      ],
+      "instructions": ""
+    }
+  ],
+  "routines": [
+    {
+      "id": 1,
+      "name": "Tempo strength",
+      "notes": "",
+      "exercises": [
+        {
+          "activity": 1,
+          "notes": "Controlled tempo.",
+          "restSeconds": 90,
+          "sets": [
+            {
+              "kind": "working",
+              "measurements": [
+                {
+                  "key": "reps",
+                  "value": 6,
+                  "canonicalUnit": "count"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "groups": []
+    }
+  ],
+  "modifications": [
+    {
+      "id": 1,
+      "base": 1,
+      "name": "No rest override",
+      "icon": "bolt",
+      "exercises": [
+        {
+          "row": 1,
+          "omitted": false,
+          "rest": {
+            "value": null
+          },
+          "addedSets": [],
+          "sets": []
+        }
+      ],
+      "additions": []
+    }
+  ]
+}

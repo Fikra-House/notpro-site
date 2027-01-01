@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="en" data-site-theme="classic"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Native Training File Specification (.notprotraining, Versions 1–4) — NotPro AI Documentation</title><meta name="description" content=".notprotraining JSON structure, field types, changes to a base routine and file limits."><link rel="canonical" href="https://notpro.app/docs/ai/native-file-format"><link rel="alternate" type="text/markdown" href="https://notpro.app/docs/ai/native-file-format.md"><meta name="theme-color" content="#F9F5E9"><link rel="icon" type="image/svg+xml" href="/icons/favicon.svg"><link rel="apple-touch-icon" href="/icons/app-icon-forest.png"><meta property="og:site_name" content="NotPro"><meta property="og:type" content="article"><meta property="og:title" content="Native Training File Specification (.notprotraining, Versions 1–4) — NotPro AI Documentation"><meta property="og:description" content=".notprotraining JSON structure, field types, changes to a base routine and file limits."><meta property="og:url" content="https://notpro.app/docs/ai/native-file-format"><meta property="og:image" content="https://notpro.app/og-image.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="NotPro — Serious training. Just for fun."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Native Training File Specification (.notprotraining, Versions 1–4) — NotPro AI Documentation"><meta name="twitter:description" content=".notprotraining JSON structure, field types, changes to a base routine and file limits."><meta name="twitter:image" content="https://notpro.app/og-image.png"><meta name="twitter:image:alt" content="NotPro — Serious training. Just for fun."><link rel="stylesheet" href="/_astro/index.DC9-k2uh.css">
+<link rel="stylesheet" href="/_astro/index.BeR4F2on.css"></head> <body> <a class="skip-link" href="#main-content">Skip to content</a> <header class="site-header" data-astro-cid-3ef6ksr2> <div class="container header-inner" data-astro-cid-3ef6ksr2> <a class="brand-link" href="/" aria-label="notpro home" data-astro-cid-3ef6ksr2> <img src="/icons/notpro-wordmark-light.svg" alt="notpro" width="96" height="26" class="brand-wordmark" data-astro-cid-3ef6ksr2> </a> <nav class="site-nav" aria-label="Primary navigation" data-astro-cid-3ef6ksr2> <a href="/guide" class="nav-link" data-astro-cid-3ef6ksr2> Training Guide </a><a href="/support" class="nav-link" data-astro-cid-3ef6ksr2> Support </a> </nav> </div> </header>  <main id="main-content">  <div class="container docs-shell" data-astro-cid-mw7aashj>  <aside class="docs-sidebar" aria-label="AI documentation navigation" data-astro-cid-mw7aashj> <div class="sidebar-sticky" data-astro-cid-mw7aashj> <a href="/docs/ai" class="sidebar-heading" data-astro-cid-mw7aashj>
+AI Documentation
+</a> <nav aria-label="Specifications" data-astro-cid-mw7aashj> <ul class="sidebar-list" data-astro-cid-mw7aashj> <li data-astro-cid-mw7aashj> <a href="/docs/ai/getting-started" class="sidebar-link" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Getting started</span> </a> </li><li data-astro-cid-mw7aashj> <a href="/docs/ai/quick-text-syntax" class="sidebar-link" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Quick Text syntax</span> </a> </li><li data-astro-cid-mw7aashj> <a href="/docs/ai/routine-exchange" class="sidebar-link" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Routine exchange</span> </a> </li><li data-astro-cid-mw7aashj> <a href="/docs/ai/templates-and-cycles" class="sidebar-link" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Templates &amp; cycles</span> </a> </li><li data-astro-cid-mw7aashj> <a href="/docs/ai/program-exchange" class="sidebar-link" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Program exchange</span> </a> </li><li data-astro-cid-mw7aashj> <a href="/docs/ai/native-file-format" class="sidebar-link is-active" aria-current="page" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Training files</span> </a> </li><li data-astro-cid-mw7aashj> <a href="/docs/ai/catalog-and-measurements" class="sidebar-link" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Exercises &amp; measurements</span> </a> </li><li data-astro-cid-mw7aashj> <a href="/docs/ai/validation-and-errors" class="sidebar-link" data-astro-cid-mw7aashj> <span data-astro-cid-mw7aashj>Validation &amp; errors</span> </a> </li> </ul> </nav> <div class="sidebar-secondary" data-astro-cid-mw7aashj> <p class="sidebar-secondary-label" data-astro-cid-mw7aashj>Downloads</p> <a href="/docs/ai#schemas" class="sidebar-link" data-astro-cid-mw7aashj>JSON Schemas (v1–v4)</a> <a href="/docs/ai#examples" class="sidebar-link" data-astro-cid-mw7aashj>Examples</a> <a href="/llms.txt" class="sidebar-link mono-link" data-astro-cid-mw7aashj>/llms.txt</a> <a href="/llms-full.txt" class="sidebar-link mono-link" data-astro-cid-mw7aashj>/llms-full.txt</a> </div> <div class="sidebar-secondary" data-astro-cid-mw7aashj> <p class="sidebar-secondary-label" data-astro-cid-mw7aashj>User guides</p> <a href="/guide" class="sidebar-link" data-astro-cid-mw7aashj>Training Guide</a> <a href="/guide/using-ai-assistants" class="sidebar-link" data-astro-cid-mw7aashj>Using AI Assistants</a> </div> </div> </aside> <article class="docs-content" data-astro-cid-mw7aashj> <a href="/docs/ai" class="mobile-back-link" data-astro-cid-mw7aashj> <span aria-hidden="true" data-astro-cid-mw7aashj>&larr;</span> <span data-astro-cid-mw7aashj>All AI documentation</span> </a> <header class="docs-header" data-astro-cid-mw7aashj> <div class="docs-meta-row" data-astro-cid-mw7aashj> <span class="eyebrow" data-astro-cid-mw7aashj>AI Documentation</span> <a href="/docs/ai/native-file-format.md" class="raw-md-link" data-astro-cid-mw7aashj>
+Raw Markdown (.md)
+</a> </div> <h1 class="docs-title" data-astro-cid-mw7aashj>Native Training File Specification (.notprotraining, Versions 1–4)</h1> <p class="docs-lead" data-astro-cid-mw7aashj>.notprotraining JSON structure, field types, changes to a base routine and file limits.</p> </header> <div class="prose" data-copyable-prose data-astro-cid-mw7aashj>  <p>Save one UTF-8 JSON document with the <code>.notprotraining</code> extension. Use the schema for its version, then check references and review the import in NotPro.</p>
+<p>Use these Draft 2020-12 schemas.</p>
+<ul>
+<li><a href="/schemas/native-common.schema.json">schemas/native-common.schema.json</a></li>
+<li><a href="/schemas/native-v1.schema.json">schemas/native-v1.schema.json</a></li>
+<li><a href="/schemas/native-v2.schema.json">schemas/native-v2.schema.json</a></li>
+<li><a href="/schemas/native-v3.schema.json">schemas/native-v3.schema.json</a></li>
+<li><a href="/schemas/native-v4.schema.json">schemas/native-v4.schema.json</a></li>
+</ul>
+<p>Keep all five schema files together for relative <code>$ref</code> links. Supply all required arrays and strings, even when a permitted array or notes field is empty. Use the lowest version that carries the complete prescription.</p>
+<hr>
+<h2 id="1-root-envelope-and-versions">1. Root envelope and versions</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th><code>kind</code></th>
+<th>Root required keys</th>
+<th>Optional root keys</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td><code>"routine"</code> (1 routine) or <code>"collection"</code> (2–20 routines)</td>
+<td><code>format</code>, <code>version</code>, <code>kind</code>, <code>activities</code>, <code>routines</code></td>
+<td><em>(none)</em></td>
+<td>Routines only</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td><code>"routine"</code> (1) or <code>"collection"</code> (2–20)</td>
+<td><code>format</code>, <code>version</code>, <code>kind</code>, <code>activities</code>, <code>routines</code>, <code>modifications</code> (1–20)</td>
+<td><em>(none)</em></td>
+<td>Routines + exact modification deltas</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td><code>"template"</code></td>
+<td><code>format</code>, <code>version</code>, <code>kind</code>, <code>activities</code>, <code>routines</code> (0–20), <code>template</code></td>
+<td><code>modifications</code> (0–20)</td>
+<td>One weekly template or repeating cycle</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td><code>"program"</code></td>
+<td><code>format</code>, <code>version</code>, <code>kind</code>, <code>activities</code>, <code>routines</code> (0–20), <code>program</code></td>
+<td><code>modifications</code> (0–20)</td>
+<td>One draft program with phases, tracks, and templates</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>format</code> is always <code>"notpro.training"</code>.</li>
+<li>Version numbering is independent of the exercise catalog version.</li>
+<li>Canonical authoring should omit absent optional fields (except when an explicit clear is intended inside an override wrapper). Do not add private or vendor extension fields expecting preservation.</li>
+</ul>
+<hr>
+<h2 id="2-document-wide-tables-and-reference-scopes">2. Document-wide tables and reference scopes</h2>
+<h3 id="document-ids">Document IDs</h3>
+<ul>
+<li><code>activities[].id</code>, <code>routines[].id</code>, and <code>modifications[].id</code> are <strong>positive integers</strong> (<code>>= 1</code>) unique within their respective top-level arrays. For reproducible round trips, number each table from 1 within each file. Order activities by first use across routine rows, then checklist-only links and variant-only references. Sparse IDs can resolve on import but fail an exact re-encoding check.</li>
+<li>Every activity defined in <code>activities</code> <strong>must be referenced</strong> at least once (by a routine exercise row, a checklist item, or a modification replacement/addition/checklist), and every activity reference must point to an existing entry in <code>activities</code>. Unused or dangling activity definitions are rejected.</li>
+<li><code>catalogID</code> values across <code>activities</code> must be unique (a bundled catalog activity cannot appear twice).</li>
+</ul>
+<h3 id="activity-record-activities">Activity record (<code>activities[]</code>)</h3>
+<p>Include <code>id</code>, <code>name</code>, <code>aliases</code>, <code>category</code>, <code>equipment</code>, <code>primaryMuscles</code>, <code>secondaryMuscles</code>, <code>movementPatterns</code>, <code>trackingMetrics</code>.</p>
+<p>Optional fields include <code>catalogID</code>, <code>contexts</code>, <code>tags</code>, <code>unilateral</code>, <code>supportedMetrics</code>, <code>convention</code>, <code>equipmentConfiguration</code>, <code>instructions</code>.</p>
+<ul>
+<li><strong>Bundled official activity</strong> · Copy one exercise object from the <a href="/exercises-v21.json">Exercise Library</a> and add a positive document <code>id</code>. Keep its <code>catalogID</code>. Omit <code>instructions</code>. Automatic matching on import succeeds only when the recipient’s catalog entry has the same <code>catalogID</code> and compatible <code>trackingMetrics</code>, <code>supportedMetrics</code>, <code>convention</code>, <code>equipmentConfiguration</code>, <code>unilateral</code>, and <code>contexts</code>.</li>
+<li><strong>Custom activity</strong> · Omit <code>catalogID</code>. The athlete must supply the custom definition. It may include <code>instructions</code> (string). During import review, the athlete chooses to match an existing compatible local activity or create a new local custom activity.</li>
+<li>Tag fields (<code>equipment</code>, <code>primaryMuscles</code>, <code>secondaryMuscles</code>, <code>movementPatterns</code>, and <code>catalogID</code>) must match <code>^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$</code>.</li>
+</ul>
+<h3 id="routine-record-routines">Routine record (<code>routines[]</code>)</h3>
+<p>Include <code>id</code>, <code>name</code> (no leading/trailing whitespace), <code>notes</code>, <code>exercises</code>, <code>groups</code>.</p>
+<p>Optional fields include <code>warmup</code>, <code>recovery</code>.</p>
+<ul>
+<li><strong>Exercise row (<code>exercises[]</code>)</strong>
+<ul>
+<li>Include <code>activity</code> (document activity ID), <code>notes</code>, <code>sets</code>.</li>
+<li>Optional fields include <code>restSeconds</code> (nonnegative seconds), <code>group</code> (routine-local group ID), <code>selectedMetrics</code> and <code>measurementConfig</code>. Supply distinct supported metric keys or omit the selection to inherit <code>trackingMetrics</code>.</li>
+</ul>
+</li>
+<li><strong>Target set (<code>sets[]</code>)</strong>
+<ul>
+<li>Include <code>kind</code> (<code>"working"</code> or <code>"warmUp"</code>), <code>measurements</code> (array of <code>{ "key", "value", "canonicalUnit", "isReference"? }</code>).</li>
+<li>Optional fields include <code>restSeconds</code> (nonnegative seconds).</li>
+<li>For a reference starting load use <code>isReference</code> set to <code>true</code> on that measurement. Omit the flag for ordinary prescribed targets. Never substitute a past result. Each measurement key must be unique in its set and included in the active metrics. Canonical units are mandatory and validated against each metric key (see <a href="/docs/ai/catalog-and-measurements">Catalog and Measurement Reference</a>).</li>
+</ul>
+</li>
+<li><strong>Group (<code>groups[]</code>)</strong>
+<ul>
+<li>Include <code>id</code> (positive integer unique within this routine).</li>
+<li>Optional fields include <code>kind</code> (<code>"superset"</code> or <code>"circuit"</code>), <code>name</code>, <code>roundRestSeconds</code>, <code>acceptedUnequalCounts</code>, <code>classificationUnknown</code>.</li>
+<li>Every group ID must be referenced by <strong>at least 2</strong> exercise rows in the same routine, and every row <code>group</code> must exist in <code>groups</code>. An ID-only group (with <code>kind</code> and all other optional fields omitted) represents a legacy superset.</li>
+</ul>
+</li>
+<li><strong>Checklist (<code>warmup</code> / <code>recovery</code>)</strong>
+<ul>
+<li>Include <code>name</code>, <code>description</code>, <code>category</code>, <code>notes</code>, <code>activities</code> (non-empty array).</li>
+<li>Optional fields include <code>role</code> (defaults to <code>"warmup"</code>, specify <code>"recovery"</code> for recovery), <code>targetDuration</code> (nonnegative seconds).</li>
+<li>Each item requires <code>name</code>, <code>kind</code> (<code>"checklist"</code>, <code>"repetitions"</code>, or <code>"duration"</code>), <code>notes</code>, and optionally <code>activity</code> (document activity ID), <code>repetitions</code> (integer <code>>= 0</code>, only when <code>kind == "repetitions"</code>), and <code>duration</code> (number <code>>= 0</code> seconds, only when <code>kind == "duration"</code>). Omitting <code>repetitions</code> or <code>duration</code> on a <code>repetitions</code>/<code>duration</code> item leaves the target optional. <code>0</code> is explicit.</li>
+</ul>
+</li>
+</ul>
+<h3 id="adaptive-measurement-configuration-measurementconfig">Adaptive measurement configuration (<code>measurementConfig</code>)</h3>
+<p>This optional object can appear on an exercise row or inside a modification override.</p>
+<ul>
+<li><code>implementCount</code> (optional) · <code>1</code> or <code>2</code>.</li>
+<li><code>resistanceEntryMode</code> (required) · <code>"perImplement"</code>, <code>"totalExternal"</code>, <code>"displayed"</code>, <code>"nominal"</code>, <code>"addedOnly"</code>, <code>"assistance"</code>, <code>"unknown"</code>, <code>"none"</code>.</li>
+<li><code>repetitionConvention</code> (required) · <code>"standard"</code>, <code>"perSide"</code>, <code>"alternatingTotal"</code>, <code>"separateSide"</code>, <code>"unknown"</code>.</li>
+<li><code>sideExecution</code> (required) · <code>"bothSidesInOneSet"</code>, <code>"separateSets"</code>, <code>"notApplicable"</code>, <code>"unknown"</code>.</li>
+<li><code>origin</code> (required) · <code>"explicitAthlete"</code>, <code>"inheritedModification"</code>, <code>"inheritedRoutine"</code>, <code>"inheritedExerciseDefault"</code>, <code>"importedConfirmed"</code>, <code>"legacyAssumed"</code>, <code>"unknown"</code>.</li>
+</ul>
+<p>Use compatible combinations.</p>
+<ul>
+<li><code>standard</code> cannot pair with <code>bothSidesInOneSet</code> or <code>separateSets</code>.</li>
+<li><code>perSide</code> cannot pair with <code>separateSets</code> or <code>notApplicable</code>.</li>
+<li><code>separateSide</code> cannot pair with <code>bothSidesInOneSet</code> or <code>notApplicable</code>.</li>
+<li><code>alternatingTotal</code> cannot pair with <code>separateSets</code>.</li>
+</ul>
+<p>For a two-dumbbell row, preserve the catalog definition and set <code>implementCount</code> to 2. Use <code>perImplement</code> for the kg value of one dumbbell and <code>totalExternal</code> for the combined kg value. Use the confirmed counting and side settings. Configuration validation alone cannot establish what the athlete intended.</p>
+<h2 id="3-version-2--reusable-modifications">3. Version 2 — Reusable modifications</h2>
+<p>Version 2 requires a non-empty <code>modifications</code> array (1–20 deltas). Each patch must reference its own base.</p>
+<ul>
+<li>Include <code>id</code> (unique positive int), <code>base</code> (document routine ID), <code>name</code>, <code>icon</code> (<code>"slider.horizontal.3"</code>, <code>"bolt"</code>, <code>"leaf"</code>, <code>"clock"</code>, <code>"suitcase"</code>, <code>"dumbbell"</code>), <code>exercises</code> (patches), <code>additions</code> (new rows).</li>
+<li>Optional fields include <code>order</code> (array of row ordinals), <code>warmup</code> (override), <code>recovery</code> (override), <code>groups</code> (override).</li>
+</ul>
+<p>An exercise patch needs <code>row</code>, <code>omitted</code>, <code>addedSets</code> and <code>sets</code>. A changed base set needs <code>set</code> and a <code>measurements</code> dictionary keyed by metric. Each new set needs a fresh <code>id</code> and its <code>target</code>. See the shared schema for optional changes.</p>
+<h3 id="override-wrapper-semantics-value">Override wrapper semantics (<code>{"value": ...}</code>)</h3>
+<p>Fields that distinguish <strong>inherit</strong> from <strong>explicit clear</strong> use an override wrapper.</p>
+<ul>
+<li><strong>Omit the property</strong> -> inherit from the base routine.</li>
+<li><strong><code>{"value": null}</code></strong> -> explicitly clear the inherited value (for example, <code>"rest": { "value": null }</code> clears a 90-second base rest).</li>
+<li><strong><code>{"value": &#x3C;newValue>}</code></strong> -> explicitly override with <code>&#x3C;newValue></code>.</li>
+<li>Setting <code>"rest": null</code> (without the wrapper) does <strong>not</strong> encode an explicit clear. It is treated as absent/inherited.</li>
+</ul>
+<h3 id="delta-ordinal-scoping">Delta ordinal scoping</h3>
+<p>Count positions within each modification delta.</p>
+<ul>
+<li><strong>Base row ordinals</strong> · <code>1...N</code> following the base routine’s <code>exercises</code> array order. New rows in <code>additions</code> must use ordinals <code>> N</code> (unique).</li>
+<li><strong>Base set ordinals</strong> · <code>1...S</code> running sequentially across all base <code>exercises[].sets[]</code>. New sets in <code>addedSets</code> and <code>additions[].sets</code> must use ordinals <code>> S</code> (unique).</li>
+<li><strong>Group ordinals</strong> · <code>1...G</code> following the base routine’s <code>groups</code> array order. New groups introduced by the modification use ordinals <code>> G</code>.</li>
+<li>Each <code>ExercisePatch.row</code> must target a base row (<code>1...N</code>), and each <code>SetPatch.set</code> must target a base set belonging to that specific row.</li>
+</ul>
+<hr>
+<h2 id="4-version-3--weekly-templates-and-repeating-cycles">4. Version 3 — Weekly templates and repeating cycles</h2>
+<p>Version 3 (<code>"kind": "template"</code>) adds a <code>template</code> object.</p>
+<ul>
+<li>Include <code>name</code>, <code>summary</code>, <code>notes</code>, <code>sessions</code> (1–250 items for standalone v3).</li>
+<li>Omit <code>weeks</code> for a single week. The decoder accepts 1–12 labels. Use 2–12 for a repeating cycle.</li>
+<li>For each session in <code>sessions[]</code>
+<ul>
+<li>Include <code>weekday</code> (<code>1</code> = Sunday … <code>7</code> = Saturday), <code>title</code>, <code>category</code> (<code>strength</code>, <code>plyometrics</code>, <code>sprint</code>, <code>sport</code>, <code>conditioning</code>, <code>mobility</code>, <code>recovery</code>, <code>other</code>), <code>notes</code>.</li>
+<li>Omit <code>minuteOfDay</code> for flexible time. Omit <code>routine</code> and <code>modification</code> for a standalone session. Only <code>optional</code> set to true marks a session optional.</li>
+<li>Optional fields include <code>week</code> (1-based index into <code>weeks</code>, <strong>must be present if and only if <code>weeks</code> is present</strong>), <code>minuteOfDay</code> (<code>0–1439</code> local wall time, no UTC offset), <code>plannedMinutes</code> (<code>0–1440</code>), <code>optional</code> (<code>true</code>/<code>false</code>), <code>routine</code> (document routine ID), <code>modification</code> (document modification ID belonging to that <code>routine</code>).</li>
+</ul>
+</li>
+<li>Every entry in top-level <code>routines</code> and <code>modifications</code> must be referenced by at least one session in standalone v3.</li>
+</ul>
+<hr>
+<h2 id="5-version-4--training-programs">5. Version 4 — Training programs</h2>
+<p>Version 4 (<code>"kind": "program"</code>) adds <code>"program"</code> with these fields.</p>
+<ul>
+<li><code>program</code> (single <code>Period</code> object) and <code>phases</code> (0–20 ordered <code>Period</code> objects)
+<ul>
+<li>Include <code>name</code>, <code>dates</code>, <code>summary</code>, <code>objective</code>, <code>notes</code>, <code>focus</code> (distinct array from <code>strength</code>, <code>power</code>, <code>speed</code>, <code>conditioning</code>, <code>durability</code>, <code>mobility</code>, <code>skill</code>, <code>recovery</code>, <code>competitionPreparation</code>).</li>
+<li>Optional fields include <code>routine</code> (document routine ID), <code>modification</code> (document modification ID belonging to that <code>routine</code>).</li>
+<li>Use a <code>dates</code> object for each period.
+<ul>
+<li>Always include <code>weeks</code> (integer 1–5,200) even in dates mode. Use civil dates with integer year, month and day.</li>
+<li><code>"dates"</code> mode requires <code>start</code> and <code>target</code> (<code>target >= start</code>).</li>
+<li><code>"weeks"</code> mode computes inclusive end as <code>start + weeks * 7 - 1</code> days (<code>target</code> must be omitted).</li>
+<li>Because programs and owned phases require finite bounds during draft validation, always supply <code>start</code> and set <code>mode</code> to <code>"dates"</code> or <code>"weeks"</code>. The schema also lists <code>"open"</code>, which fails draft review.</li>
+<li>Phases must fall within the program’s bounds and cannot overlap.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>tracks</code> (0–20 <code>Track</code> objects)
+<ul>
+<li>Include <code>name</code>, <code>start</code> (civil date), <code>notes</code>.</li>
+<li>Optional fields include <code>end</code> (civil date <code>>= start</code>). Omit it for an open-ended track.</li>
+</ul>
+</li>
+<li><code>templates</code> (0–20 <code>ProgramTemplate</code> objects)
+<ul>
+<li>Choose exactly one owner key, <code>"period"</code> (<code>1</code> = program, <code>2..N+1</code> = phase <code>1..N</code>) <strong>or</strong> <code>"track"</code> (<code>1..M</code> = track <code>1..M</code>).</li>
+<li>Use <code>prescription</code> for the v3 template object. Embedded templates may have zero sessions. The total across templates cannot exceed 250.</li>
+</ul>
+</li>
+<li>Every entry in top-level <code>routines</code> and <code>modifications</code> must be referenced by at least one period or template session.</li>
+</ul>
+<hr>
+<h2 id="6-document-limits">6. Document limits</h2>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File size</td>
+<td>1 MiB (<code>1,048,576</code> bytes), UTF-8, no embedded NUL (<code>0x00</code>) bytes</td>
+</tr>
+<tr>
+<td>JSON container nesting depth</td>
+<td>32 levels</td>
+</tr>
+<tr>
+<td>Routines</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Activities table (<code>activities[]</code>)</td>
+<td>500</td>
+</tr>
+<tr>
+<td>Aggregate prescription entries (routine rows + checklist items + modification patches + additions)</td>
+<td>500</td>
+</tr>
+<tr>
+<td>Aggregate prescribed sets (routine sets + modification added/patched sets)</td>
+<td>1,000</td>
+</tr>
+<tr>
+<td>Modifications</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Standalone v3 sessions / v4 aggregate sessions</td>
+<td>250</td>
+</tr>
+<tr>
+<td>v4 phases / tracks / templates</td>
+<td>20 each</td>
+</tr>
+</tbody>
+</table>
+<p>Keep files limited to prescriptions. Exclude results, private data, local identifiers, artwork, reminders and applied schedules.</p>
+<hr>
+<h2 id="7-validated-examples">7. Validated examples</h2>
+<ul>
+<li><a href="/examples/native-v1-routine.notprotraining">examples/native-v1-routine.notprotraining</a></li>
+<li><a href="/examples/native-v2-modification.notprotraining">examples/native-v2-modification.notprotraining</a></li>
+<li><a href="/examples/native-v3-cycle.notprotraining">examples/native-v3-cycle.notprotraining</a></li>
+<li><a href="/examples/native-v4-program.notprotraining">examples/native-v4-program.notprotraining</a></li>
+</ul>  </div> <nav class="article-pager" aria-label="More guides" data-astro-cid-mw7aashj> <a href="/docs/ai/program-exchange" class="pager-link pager-prev" data-astro-cid-mw7aashj> <span class="pager-dir" data-astro-cid-mw7aashj>&larr; Previous</span> <span class="pager-title" data-astro-cid-mw7aashj>Program exchange</span> </a> <a href="/docs/ai/catalog-and-measurements" class="pager-link pager-next" data-astro-cid-mw7aashj> <span class="pager-dir" data-astro-cid-mw7aashj>Next &rarr;</span> <span class="pager-title" data-astro-cid-mw7aashj>Exercises &amp; measurements</span> </a> </nav> </article> </div>  </main> <footer class="site-footer" data-astro-cid-sz7xmlte> <div class="container footer-inner" data-astro-cid-sz7xmlte> <div class="footer-brand" data-astro-cid-sz7xmlte> <a class="footer-wordmark-link" href="/" aria-label="notpro home" data-astro-cid-sz7xmlte> <img src="/icons/notpro-wordmark-light.svg" alt="notpro" width="82" height="22" loading="lazy" decoding="async" class="footer-wordmark" data-astro-cid-sz7xmlte> </a> <p class="footer-tagline" data-astro-cid-sz7xmlte>Serious training. Just for fun.</p>  </div> <nav class="footer-nav" aria-label="Footer navigation" data-astro-cid-sz7xmlte> <a href="/guide" class="footer-link" data-astro-cid-sz7xmlte> Training Guide </a><a href="/support" class="footer-link" data-astro-cid-sz7xmlte> Support </a><a href="/docs/ai" class="footer-link" data-astro-cid-sz7xmlte> AI Guide </a><a href="/privacy" class="footer-link" data-astro-cid-sz7xmlte> Privacy </a><a href="/terms" class="footer-link" data-astro-cid-sz7xmlte> Terms </a> </nav> </div> </footer>  </body></html> <script type="module" src="/_astro/DocsLayout.astro_astro_type_script_index_0_lang.DHku2Av6.js"></script> 

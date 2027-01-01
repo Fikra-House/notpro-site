@@ -1,0 +1,164 @@
+{
+  "format": "notpro.training",
+  "version": 4,
+  "kind": "program",
+  "activities": [
+    {
+      "id": 1,
+      "name": "Example tempo squat",
+      "aliases": [],
+      "category": "strength",
+      "equipment": [],
+      "primaryMuscles": [],
+      "secondaryMuscles": [],
+      "movementPatterns": [],
+      "trackingMetrics": [
+        "reps"
+      ],
+      "instructions": ""
+    }
+  ],
+  "routines": [
+    {
+      "id": 1,
+      "name": "Tempo strength",
+      "notes": "",
+      "exercises": [
+        {
+          "activity": 1,
+          "notes": "Controlled tempo.",
+          "restSeconds": 90,
+          "sets": [
+            {
+              "kind": "working",
+              "measurements": [
+                {
+                  "key": "reps",
+                  "value": 6,
+                  "canonicalUnit": "count"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "groups": []
+    }
+  ],
+  "modifications": [
+    {
+      "id": 1,
+      "base": 1,
+      "name": "No rest override",
+      "icon": "bolt",
+      "exercises": [
+        {
+          "row": 1,
+          "omitted": false,
+          "rest": {
+            "value": null
+          },
+          "addedSets": [],
+          "sets": []
+        }
+      ],
+      "additions": []
+    }
+  ],
+  "program": {
+    "program": {
+      "name": "Spring training",
+      "dates": {
+        "mode": "weeks",
+        "weeks": 8,
+        "start": {
+          "year": 2027,
+          "month": 3,
+          "day": 1
+        }
+      },
+      "summary": "",
+      "objective": "",
+      "notes": "",
+      "focus": [
+        "strength"
+      ],
+      "routine": 1,
+      "modification": 1
+    },
+    "phases": [
+      {
+        "name": "Foundation",
+        "dates": {
+          "mode": "weeks",
+          "weeks": 8,
+          "start": {
+            "year": 2027,
+            "month": 3,
+            "day": 1
+          }
+        },
+        "summary": "",
+        "objective": "",
+        "notes": "",
+        "focus": [
+          "strength"
+        ],
+        "routine": 1
+      }
+    ],
+    "tracks": [
+      {
+        "name": "Club practice",
+        "start": {
+          "year": 2027,
+          "month": 3,
+          "day": 3
+        },
+        "notes": ""
+      }
+    ],
+    "templates": [
+      {
+        "period": 2,
+        "prescription": {
+          "name": "Two-week rotation",
+          "summary": "",
+          "notes": "",
+          "weeks": [
+            "Build",
+            "Recovery"
+          ],
+          "sessions": [
+            {
+              "week": 1,
+              "weekday": 2,
+              "title": "Tempo strength",
+              "category": "strength",
+              "minuteOfDay": 420,
+              "notes": "",
+              "routine": 1
+            }
+          ]
+        }
+      },
+      {
+        "track": 1,
+        "prescription": {
+          "name": "Club week",
+          "summary": "",
+          "notes": "",
+          "sessions": [
+            {
+              "weekday": 4,
+              "title": "Tennis",
+              "category": "sport",
+              "minuteOfDay": 1080,
+              "notes": ""
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

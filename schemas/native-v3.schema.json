@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "native-v3.schema.json",
+  "title": "NotPro training file version 3",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "notpro.training"
+    },
+    "version": {
+      "type": "integer",
+      "const": 3
+    },
+    "kind": {
+      "const": "template"
+    },
+    "activities": {
+      "type": "array",
+      "items": {
+        "$ref": "native-common.schema.json#/$defs/activity"
+      },
+      "maxItems": 500
+    },
+    "routines": {
+      "type": "array",
+      "items": {
+        "$ref": "native-common.schema.json#/$defs/routine"
+      },
+      "minItems": 0,
+      "maxItems": 20
+    },
+    "modifications": {
+      "type": "array",
+      "items": {
+        "$ref": "native-common.schema.json#/$defs/modification"
+      },
+      "maxItems": 20
+    },
+    "template": {
+      "allOf": [
+        {
+          "$ref": "native-common.schema.json#/$defs/template"
+        },
+        {
+          "properties": {
+            "sessions": {
+              "minItems": 1
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "kind",
+    "activities",
+    "routines",
+    "template"
+  ],
+  "additionalProperties": false
+}

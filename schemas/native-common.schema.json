@@ -1,0 +1,1520 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "native-common.schema.json",
+  "title": "Shared NotPro training file definitions",
+  "$defs": {
+    "metric": {
+      "enum": [
+        "load",
+        "reps",
+        "assistance",
+        "duration",
+        "boxHeight",
+        "rpe",
+        "rir",
+        "distance",
+        "jumpHeight",
+        "groundContactTime",
+        "sprintTime",
+        "contacts",
+        "RSI",
+        "jumpDistance",
+        "throwDistance",
+        "speed",
+        "power"
+      ]
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/metric"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "measurement": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/metric"
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "canonicalUnit": {
+          "type": "string"
+        },
+        "isReference": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "key",
+        "value",
+        "canonicalUnit"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "enum": [
+                  "load",
+                  "assistance"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "canonicalUnit": {
+                "const": "kg"
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "enum": [
+                  "reps",
+                  "rir",
+                  "contacts"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "canonicalUnit": {
+                "const": "count"
+              },
+              "value": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "enum": [
+                  "duration",
+                  "groundContactTime",
+                  "sprintTime"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "canonicalUnit": {
+                "const": "seconds"
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "enum": [
+                  "boxHeight",
+                  "distance",
+                  "jumpHeight",
+                  "jumpDistance",
+                  "throwDistance"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "canonicalUnit": {
+                "const": "m"
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "enum": [
+                  "rpe"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "canonicalUnit": {
+                "const": "0–10"
+              },
+              "value": {
+                "maximum": 10
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "enum": [
+                  "RSI",
+                  "speed"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "canonicalUnit": {
+                "const": "m/s"
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "enum": [
+                  "power"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "canonicalUnit": {
+                "const": "W"
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "convention": {
+      "type": "object",
+      "properties": {
+        "weight": {
+          "enum": [
+            "none",
+            "total",
+            "dumbbell",
+            "kettlebell",
+            "displayed",
+            "nominal",
+            "added",
+            "assistance"
+          ]
+        },
+        "implements": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "counting": {
+          "enum": [
+            "standard",
+            "perSide",
+            "alternatingTotal",
+            "separate"
+          ]
+        }
+      },
+      "required": [
+        "weight",
+        "implements",
+        "counting"
+      ],
+      "additionalProperties": false
+    },
+    "equipmentConfiguration": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "fixed"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2
+            }
+          },
+          "required": [
+            "kind",
+            "count"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "variable"
+            },
+            "counts": {
+              "const": [
+                1,
+                2
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "counts"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "unknown",
+                "notApplicable"
+              ]
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "measurementConfig": {
+      "type": "object",
+      "properties": {
+        "implementCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "resistanceEntryMode": {
+          "enum": [
+            "perImplement",
+            "totalExternal",
+            "displayed",
+            "nominal",
+            "addedOnly",
+            "assistance",
+            "unknown",
+            "none"
+          ]
+        },
+        "repetitionConvention": {
+          "enum": [
+            "standard",
+            "perSide",
+            "alternatingTotal",
+            "separateSide",
+            "unknown"
+          ]
+        },
+        "sideExecution": {
+          "enum": [
+            "bothSidesInOneSet",
+            "separateSets",
+            "notApplicable",
+            "unknown"
+          ]
+        },
+        "origin": {
+          "enum": [
+            "explicitAthlete",
+            "inheritedModification",
+            "inheritedRoutine",
+            "inheritedExerciseDefault",
+            "importedConfirmed",
+            "legacyAssumed",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "resistanceEntryMode",
+        "repetitionConvention",
+        "sideExecution",
+        "origin"
+      ],
+      "additionalProperties": false
+    },
+    "activity": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "catalogID": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contexts": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "main",
+              "warmup",
+              "recovery"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "unilateral",
+              "bilateral",
+              "alternating",
+              "rotational",
+              "isometric",
+              "eccentric",
+              "explosive",
+              "activation",
+              "potentiation",
+              "balance",
+              "coordination",
+              "anti_rotation",
+              "dynamic_mobility",
+              "static_stretching",
+              "movement_preparation",
+              "sprint_mechanics",
+              "low_impact",
+              "active_recovery",
+              "soft_tissue"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "equipment": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "primaryMuscles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "secondaryMuscles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "movementPatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unilateral": {
+          "type": "boolean"
+        },
+        "trackingMetrics": {
+          "$ref": "#/$defs/metrics"
+        },
+        "supportedMetrics": {
+          "$ref": "#/$defs/metrics"
+        },
+        "convention": {
+          "$ref": "#/$defs/convention"
+        },
+        "equipmentConfiguration": {
+          "$ref": "#/$defs/equipmentConfiguration"
+        },
+        "instructions": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "aliases",
+        "category",
+        "equipment",
+        "primaryMuscles",
+        "secondaryMuscles",
+        "movementPatterns",
+        "trackingMetrics"
+      ],
+      "additionalProperties": false
+    },
+    "setKind": {
+      "enum": [
+        "working",
+        "warmUp"
+      ]
+    },
+    "set": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/setKind"
+        },
+        "measurements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measurement"
+          }
+        },
+        "restSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 86400
+        }
+      },
+      "required": [
+        "kind",
+        "measurements"
+      ],
+      "additionalProperties": false
+    },
+    "row": {
+      "type": "object",
+      "properties": {
+        "activity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "notes": {
+          "type": "string"
+        },
+        "sets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/set"
+          },
+          "maxItems": 1000
+        },
+        "restSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 86400
+        },
+        "group": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "selectedMetrics": {
+          "$ref": "#/$defs/metrics"
+        },
+        "measurementConfig": {
+          "$ref": "#/$defs/measurementConfig"
+        }
+      },
+      "required": [
+        "activity",
+        "notes",
+        "sets"
+      ],
+      "additionalProperties": false
+    },
+    "group": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kind": {
+          "enum": [
+            "superset",
+            "circuit"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "roundRestSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 86400
+        },
+        "acceptedUnequalCounts": {
+          "type": "boolean"
+        },
+        "classificationUnknown": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "checklistItem": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "checklist",
+            "repetitions",
+            "duration"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "activity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "repetitions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duration": {
+          "$ref": "#/$defs/restSeconds"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "checklist"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "duration"
+                  ]
+                },
+                {
+                  "required": [
+                    "repetitions"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "duration"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "repetitions"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "repetitions"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "duration"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "checklist": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "enum": [
+            "warmup",
+            "recovery"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "targetDuration": {
+          "$ref": "#/$defs/restSeconds"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/checklistItem"
+          },
+          "maxItems": 500,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "category",
+        "notes",
+        "activities"
+      ],
+      "additionalProperties": false
+    },
+    "routine": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string"
+        },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/row"
+          },
+          "maxItems": 500
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/group"
+          }
+        },
+        "warmup": {
+          "$ref": "#/$defs/checklist"
+        },
+        "recovery": {
+          "$ref": "#/$defs/checklist"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "notes",
+        "exercises",
+        "groups"
+      ],
+      "additionalProperties": false
+    },
+    "addedSet": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "target": {
+          "$ref": "#/$defs/set"
+        }
+      },
+      "required": [
+        "id",
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "setPatch": {
+      "type": "object",
+      "properties": {
+        "set": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kind": {
+          "$ref": "#/$defs/setKind"
+        },
+        "rest": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 86400
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "measurements": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/metric"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/measurement"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "set",
+        "measurements"
+      ],
+      "additionalProperties": false
+    },
+    "exercisePatch": {
+      "type": "object",
+      "properties": {
+        "row": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "omitted": {
+          "type": "boolean"
+        },
+        "usesResolvedMeasurements": {
+          "type": "boolean"
+        },
+        "replacement": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "selectedMetrics": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/metrics"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "measurementConfig": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/measurementConfig"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "notes": {
+          "type": "string"
+        },
+        "rest": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 86400
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "group": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "setOrder": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true
+        },
+        "addedSets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/addedSet"
+          }
+        },
+        "sets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/setPatch"
+          }
+        }
+      },
+      "required": [
+        "row",
+        "omitted",
+        "addedSets",
+        "sets"
+      ],
+      "additionalProperties": false
+    },
+    "addition": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "activity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "notes": {
+          "type": "string"
+        },
+        "restSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 86400
+        },
+        "group": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/addedSet"
+          }
+        },
+        "selectedMetrics": {
+          "$ref": "#/$defs/metrics"
+        },
+        "measurementConfig": {
+          "$ref": "#/$defs/measurementConfig"
+        }
+      },
+      "required": [
+        "id",
+        "activity",
+        "notes",
+        "sets"
+      ],
+      "additionalProperties": false
+    },
+    "modification": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "icon": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exercisePatch"
+          }
+        },
+        "additions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/addition"
+          }
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true
+        },
+        "warmup": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/checklist"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "recovery": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/checklist"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "groups": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/group"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "base",
+        "name",
+        "icon",
+        "exercises",
+        "additions"
+      ],
+      "additionalProperties": false
+    },
+    "session": {
+      "type": "object",
+      "properties": {
+        "week": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "weekday": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "enum": [
+            "strength",
+            "plyometrics",
+            "sprint",
+            "sport",
+            "conditioning",
+            "mobility",
+            "recovery",
+            "rest",
+            "other"
+          ]
+        },
+        "minuteOfDay": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1439
+        },
+        "plannedMinutes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "routine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "modification": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "weekday",
+        "title",
+        "category",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "dependentRequired": {
+        "modification": [
+          "routine"
+        ]
+      }
+    },
+    "template": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "weeks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "maxItems": 12
+        },
+        "sessions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/session"
+          },
+          "maxItems": 250
+        }
+      },
+      "required": [
+        "name",
+        "summary",
+        "notes",
+        "sessions"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "weeks"
+            ]
+          },
+          "then": {
+            "properties": {
+              "sessions": {
+                "items": {
+                  "required": [
+                    "week"
+                  ]
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "sessions": {
+                "items": {
+                  "not": {
+                    "required": [
+                      "week"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "day": {
+      "type": "object",
+      "properties": {
+        "year": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999
+        },
+        "month": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "day": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 31
+        }
+      },
+      "required": [
+        "year",
+        "month",
+        "day"
+      ],
+      "additionalProperties": false
+    },
+    "dates": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/day"
+        },
+        "mode": {
+          "enum": [
+            "weeks",
+            "dates",
+            "open"
+          ]
+        },
+        "weeks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5200
+        },
+        "target": {
+          "$ref": "#/$defs/day"
+        }
+      },
+      "required": [
+        "mode",
+        "weeks"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "dates"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "target",
+              "start"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "target"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "period": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dates": {
+          "$ref": "#/$defs/dates"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "objective": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "focus": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "strength",
+              "power",
+              "speed",
+              "conditioning",
+              "durability",
+              "mobility",
+              "skill",
+              "recovery",
+              "competitionPreparation"
+            ]
+          }
+        },
+        "routine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "modification": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "name",
+        "dates",
+        "summary",
+        "objective",
+        "notes",
+        "focus"
+      ],
+      "additionalProperties": false,
+      "dependentRequired": {
+        "modification": [
+          "routine"
+        ]
+      }
+    },
+    "track": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "$ref": "#/$defs/day"
+        },
+        "end": {
+          "$ref": "#/$defs/day"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "start",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "ownedTemplate": {
+      "type": "object",
+      "properties": {
+        "prescription": {
+          "$ref": "#/$defs/template"
+        },
+        "period": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "track": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "prescription"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "period"
+          ]
+        },
+        {
+          "required": [
+            "track"
+          ]
+        }
+      ]
+    },
+    "program": {
+      "type": "object",
+      "properties": {
+        "program": {
+          "$ref": "#/$defs/period"
+        },
+        "phases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/period"
+          },
+          "maxItems": 20
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/track"
+          },
+          "maxItems": 20
+        },
+        "templates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ownedTemplate"
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "program",
+        "phases",
+        "tracks",
+        "templates"
+      ],
+      "additionalProperties": false
+    },
+    "restSeconds": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 86400
+    }
+  }
+}

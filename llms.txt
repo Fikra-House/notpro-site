@@ -1,0 +1,46 @@
+# NotPro import guide
+
+> NotPro 1.0 requires iOS 26.0 or later. Use Quick Text without a version header or a .notprotraining JSON file (versions 1–4).
+
+- [Exercise Library](https://notpro.app/exercises-v21.json) with 652 names, 611 aliases, equipment and measurement settings
+- [All eight guides in one file](https://notpro.app/llms-full.txt)
+
+Generate one prescription document. Choose a reusable routine, collection, base with variants, weekly template, repeating cycle or draft program. There is no dated session import. Saving a template does not apply a schedule.
+
+Begin every Quick Text routine with `Title: <Workout name>` on its own line. Replace the placeholder with the actual name, for example `Title: Lower body`. Repeat this for every routine in a collection and every embedded routine. Never rely on inferred titles or Markdown headings. Keep the enclosing `Program:`, `Template:` and `Modification:` syntax unchanged.
+
+Use canonical names and exact targets with units. Preserve structure and unfamiliar terms. Ask about unclear counts, side conventions and combined weights. For two dumbbells, @ 40 lb/db and @ 80 lb total are equivalent. State the implement count for variable equipment. Keep one load mode per row. After N working sets continue at Set N+1. Keep checklist items to names, counts or durations. Resolve conflicting measurements before import. Keep unknown optional fields absent, results and personal data out, and review notes outside the import. The athlete reviews and confirms in NotPro.
+
+## Guides and Specifications
+
+- [AI Assistant Getting Started](https://notpro.app/docs/ai/getting-started): Choose a format, prepare a plan and review it in NotPro.
+- [Quick Text Builder Syntax Reference](https://notpro.app/docs/ai/quick-text-syntax): Write titles, sections, sets, loads, units, groups and additional sets.
+- [Routine Exchange Specification](https://notpro.app/docs/ai/routine-exchange): Single routines, multi-routine collections, reusable modifications, warm-ups and recovery.
+- [Weekly and Multi-Week Template Specification](https://notpro.app/docs/ai/templates-and-cycles): Weekly templates, 2–12 week repeating cycles, session qualifiers and linking.
+- [Training Program Exchange Specification](https://notpro.app/docs/ai/program-exchange): Draft programs, ordered phases, independent tracks, and embedded templates.
+- [Native Training File Specification (v1–v4)](https://notpro.app/docs/ai/native-file-format): `.notprotraining` JSON structure, field types, changes to a base routine and file limits.
+- [Exercise Library and measurements](https://notpro.app/docs/ai/catalog-and-measurements): Exercise names, aliases, equipment, measurements and how to specify weights and targets per side.
+- [Validation Rules and Common Import Errors](https://notpro.app/docs/ai/validation-and-errors): Document limits, unsupported syntax, and troubleshooting import rejections.
+
+## JSON Schemas (Draft 2020-12)
+
+- [Native v1 Schema (routine / collection)](https://notpro.app/schemas/native-v1.schema.json)
+- [Native v2 Schema (with modifications)](https://notpro.app/schemas/native-v2.schema.json)
+- [Native v3 Schema (weekly template / cycle)](https://notpro.app/schemas/native-v3.schema.json)
+- [Native v4 Schema (draft program)](https://notpro.app/schemas/native-v4.schema.json)
+- [Shared Definitions Schema](https://notpro.app/schemas/native-common.schema.json)
+
+## Examples
+
+- [Single routine with warm-up, per-side timing, and cooldown](https://notpro.app/examples/routine-basic.txt)
+- [Changing weights, box jumps, supersets and circuits](https://notpro.app/examples/routine-groups-and-nonuniform.txt)
+- [Athletic power with per-side repetitions, loads and timed holds](https://notpro.app/examples/routine-athletic-power.txt)
+- [Multi-routine collection (2 routines)](https://notpro.app/examples/routine-collection.txt)
+- [Base routine with reusable modification](https://notpro.app/examples/routine-modification.txt)
+- [Weekly template with routine reference and rest day](https://notpro.app/examples/weekly-template.txt)
+- [Two-week repeating cycle with empty recovery week](https://notpro.app/examples/repeating-cycle.txt)
+- [Draft program with phase and open-ended independent track](https://notpro.app/examples/program-with-track.txt)
+- [Native v1 routine (.notprotraining)](https://notpro.app/examples/native-v1-routine.notprotraining)
+- [Version 2 modification that clears the rest time (.notprotraining)](https://notpro.app/examples/native-v2-modification.notprotraining)
+- [Native v3 two-week repeating cycle (.notprotraining)](https://notpro.app/examples/native-v3-cycle.notprotraining)
+- [Native v4 draft program with direct assignments (.notprotraining)](https://notpro.app/examples/native-v4-program.notprotraining)

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#F9F5E9" />
+  <circle cx="980" cy="315" r="190" fill="none" stroke="#E5E9DD" stroke-width="26" />
+  <circle cx="980" cy="315" r="190" fill="none" stroke="#0F3D2E" stroke-width="26" stroke-linecap="round" stroke-dasharray="480 1200" transform="rotate(-90 980 315)" />
+  <circle cx="980" cy="315" r="190" fill="none" stroke="#3E6B56" stroke-opacity="0.55" stroke-width="26" stroke-dasharray="260 1200" stroke-dashoffset="-515" transform="rotate(-90 980 315)" />
+  <text x="96" y="156" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif" font-size="42" font-weight="800" letter-spacing="-1.5" fill="#0F3D2E">notpro</text>
+  <text x="96" y="294" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif" font-size="76" font-weight="800" letter-spacing="-2.5" fill="#0F3D2E">Serious training.</text>
+  <text x="96" y="382" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif" font-size="76" font-weight="800" letter-spacing="-2.5" fill="#0F3D2E">Just for fun.</text>
+  <text x="96" y="458" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="28" font-weight="500" fill="#526459">The free training app for everyday athletes.</text>
+  <text x="96" y="516" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif" font-size="22" font-weight="600" fill="#3E6B56">Free · No paywalls · No ads · No account required</text>
+</svg>

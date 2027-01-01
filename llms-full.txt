@@ -1,0 +1,504 @@
+# NotPro — Complete import guide for AI assistants
+
+Canonical site: https://notpro.app
+Index: https://notpro.app/llms.txt
+Documentation hub: https://notpro.app/docs/ai
+
+====================================================================
+Source: https://notpro.app/docs/ai/getting-started
+Raw Markdown: https://notpro.app/docs/ai/getting-started.md
+
+# Generate a NotPro import
+
+Use this guide to convert a plan from notes, a photo or a conversation into prescriptions the athlete can review. The assistant works outside NotPro. Import and review happen on the device.
+
+**Compatibility** · NotPro 1.0 requires iOS 26.0 or later and accepts Quick Text and training files (versions 1–4). Check exercise names in the [Exercise Library](https://notpro.app/exercises-v21.json). Omit format headers in Quick Text. The catalog version never goes in the native `version` field.
+
+## Choose the object first
+
+| What the athlete wants | Quick Text | Native file |
+|---|---|---|
+| A reusable workout or a set of independent workouts | [One title per routine](https://notpro.app/docs/ai/routine-exchange.md) | v1 |
+| A variation of a base routine | Complete modified prescription | v2 for exact differences |
+| A week or repeating rotation with optional workout links | [Template](https://notpro.app/docs/ai/templates-and-cycles.md) | v3 |
+| A dated training plan with phases or parallel tracks | [Draft program](https://notpro.app/docs/ai/program-exchange.md) | v4 |
+| One calendar appointment, completed workout or imported history | Outside this exchange | Outside this exchange |
+
+Use [native files](https://notpro.app/docs/ai/native-file-format.md) when the source needs a reference load, explicit measurement configuration, planned session minutes or optional status. Choose the version for the enclosing object. A program with modifications still uses v4.
+
+## Instructions to copy into an assistant
+
+Open **Programs → + → Import from Text**. Leave the editor empty and tap **Copy AI Prompt**. Paste the instructions into your assistant and add your request. NotPro copies only the prompt. You choose what else to share.
+
+For a more detailed conversion request, use the following text.
+
+> Convert my source into one NotPro import. Identify whether I need routines, a weekly template, a repeating cycle or a draft program. Use https://notpro.app/llms.txt to find the current catalog and matching format guide. If you cannot open them, ask me to provide them. Preserve exercise identity, order, groups, weeks, dates, links, units and side conventions. Use exact targets. Ask about unreadable or contradictory details, missing required values, ranges, unclear implement counts and ambiguous weights. Keep combined and per-implement loads distinct. Leave unknown optional values out. Never invent measurements, replace unfamiliar exercises, turn results into targets or drop unsupported details without telling me.
+>
+> Begin every Quick Text routine with `Title: <Workout name>` on its own line. Replace the placeholder with the actual name, for example `Title: Lower body`. Repeat this for every routine in a collection and every embedded routine. Never rely on inferred titles or Markdown headings. Keep the enclosing `Program:`, `Template:` and `Modification:` syntax unchanged.
+>
+> Return one plain-text block for Quick Text, with any review notes outside. For a requested native file, return one valid UTF-8 JSON document with the correct extension and schema. Check the resolved structure against my source. Flag anything needing a human decision before I import.
+
+If the assistant cannot browse, provide this prompt, the [syntax reference](https://notpro.app/docs/ai/quick-text-syntax.md), the relevant guide and example, and matching Exercise Library entries. Remove personal details before sharing. If no safe mapping exists, request clarification before generating the import.
+
+## Review in NotPro
+
+Paste just the block contents through **Programs → + → Import from Text**. For a `.notprotraining` file use **Programs → + → Import Training File** or open it in Files. Check the [review checklist](https://notpro.app/docs/ai/validation-and-errors.md) before confirming. A single routine continues to the builder. Confirming a template saves a reusable pattern. Applying it to dates is a separate decision. A program imports as a draft.
+
+--------------------------------------------------------------------
+
+Source: https://notpro.app/docs/ai/quick-text-syntax
+Raw Markdown: https://notpro.app/docs/ai/quick-text-syntax.md
+
+# Quick Text syntax
+
+Start from the [single routine](https://notpro.app/examples/routine-basic.txt), [grouped routine with varying sets](https://notpro.app/examples/routine-groups-and-nonuniform.txt) or [athletic power routine with per-side targets](https://notpro.app/examples/routine-athletic-power.txt). Use the [exercise names and measurement rules](https://notpro.app/docs/ai/catalog-and-measurements.md) for each exercise.
+
+## Lines and sections
+
+- Begin every Quick Text routine with `Title: <Workout name>` on its own line. Replace the placeholder with the actual name, for example `Title: Lower body`. Repeat this for every routine in a collection and every embedded routine. Never rely on inferred titles or Markdown headings. Keep the enclosing `Program:`, `Template:` and `Modification:` syntax unchanged.
+- The default section is main training. Put `Warm-up`, `Main Training` and `Recovery` on separate lines. `Prep`, `Main Workout` and `Cooldown` also work. Headings ignore case and allow a final colon.
+- Use a space, hyphen and space between exercise name and target. This preserves digit-leading names. Basic bullets and list numbers are stripped on routine lines. Use plain headings in templates and programs.
+- Keep each continuation directly under its exercise. A blank line ends continuations. Use a blank line between exercises, especially before names beginning with metric words. Use `Note:` for a short cue on its own line.
+
+## Uniform sets
+
+Write the count, `x` or `×`, then one target. Use positive fixed amounts with a decimal point where needed. Use whole counts. Append optional side wording, weight, RIR, RPE and rest in that order.
+
+| Part | Accepted form to generate |
+|---|---|
+| Count | 1–100 sets. A missing count on a main dose needs one-set confirmation unless a group supplies rounds. |
+| Reps | `3 x 5 reps`. `steps` and `sequences` use repetition counts with a note. Keep one count unit per row. |
+| Duration | `2 x 20 sec per side` or `2 x 2 min`. Use `sec` or `min` up to 86,400 seconds. |
+| Distance or contacts | `4 x 20 m` or `4 x 5 contacts`. Use `m` for meters in a target. |
+| Resistance | `@ 60 kg`, `@ 25 lb each`, `@ 40 lb/db`, `@ 80 lb total`, `@ 12 kg /kb`, `@ 10 kg added`, `@ 30 kg assisted` or `@ 25 kg nominal` as appropriate. Omit unknown load. |
+| Effort | `RIR 2 RPE 8`. Either can appear alone. |
+| Exercise rest | `rest 90s`, `rest 2 min` or explicit `rest 0s`. Range 0–86,400 seconds. In a rest phrase, `m` means minutes. |
+
+Put `per side`, `each side` or `/side` on a compatible row. In `10 reps total` the cue describes reps. In `@ 80 lb total` it describes weight. For two dumbbells, `@ 40 lb/db` gives the same combined resistance. See [load and counting conventions](https://notpro.app/docs/ai/catalog-and-measurements.md).
+
+## Varying sets
+
+Put the name alone on the first line. Follow it with an optional `Warm-up set -` and working lines beginning `Set 1 -`, `Set 2 -` and so on. Give each line one target and its own optional load, effort and rest. Source order determines set order. A line number does not repeat a set. For simple varying loads without rest, comma-separated fragments such as `8 @ 95 lb, 6 @ 115 lb, 4 @ 135 lb` also work.
+
+A heading with `N x` prescribes working sets 1 through N. You can put `Warm-up set` lines directly below it. They run before the block. To add working sets, start at N+1 and number consecutively. The [grouped example](https://notpro.app/examples/routine-groups-and-nonuniform.txt) ends with two sets of eight and a heavier `Set 3`. Rest on a mixed heading applies to each repeated set. To change an earlier set, list every set separately under the name alone.
+
+Side conversions require review on individual lines and comma lists too. Keep single and per-side timers on separate rows.
+
+## Extra measurements
+
+`Record reps, box height` selects fields for logging. Defaults remain selected. `Box height - 50 cm` assigns a value to every set on the row. Equivalent values such as `50 cm` and `0.5 m` count once. Conflicting values within one set block import. Separate sets can differ. A metric or Record line alone under a name can create a single set. Give an explicit dose when the source specifies one.
+
+Use the labels and units in the [measurement table](https://notpro.app/docs/ai/catalog-and-measurements.md). Write distance, repetitions, duration and load in the dose. A name recognized by `Record` need not work as a separate value line.
+
+## Supersets and circuits
+
+Use `Superset A - 2 rounds` or `Circuit A (2 rounds)`. Use 1–100 rounds and at least two consecutive main exercises. Rounds supply missing counts. Explicit counts and individual set lines take precedence. Check the resulting counts, since unequal counts can survive import. Avoid nesting.
+
+`Round rest - 60 sec` sets inter-round rest and closes the group. Alternatively add `, rest 60s` to a rounds heading and close with `End Superset` or `End Circuit`. A new group or section also ends the current group. A blank line alone does not.
+
+## Warm-up and recovery
+
+Use a name alone, one whole count or one duration. Zero is explicit. A name alone has no target. Side, step and sequence cues become notes. Move rest, weights, repeated sets, distances, contacts, effort, attempts and `Record` lines to main training. These block checklist import. A warm-up set inside a main exercise stays part of that exercise.
+
+[Collections and modifications](https://notpro.app/docs/ai/routine-exchange.md) · [Planning](https://notpro.app/docs/ai/templates-and-cycles.md) · [Import limits](https://notpro.app/docs/ai/validation-and-errors.md)
+
+--------------------------------------------------------------------
+
+Source: https://notpro.app/docs/ai/routine-exchange
+Raw Markdown: https://notpro.app/docs/ai/routine-exchange.md
+
+# Routines and modifications
+
+A routine is a reusable prescription. Its title, exercises, targets, groups and checklists can be used again. Importing it creates no dated session. Use a [template](https://notpro.app/docs/ai/templates-and-cycles.md) to place it on a pattern of weekdays.
+
+Find saved routines in **Programs**. If the planner is visible, open **All Routines** below it. Otherwise the collection appears directly in Programs. Choose **Manage routines** in the collection to select several routines for sharing.
+
+## One routine
+
+Use [the basic example](https://notpro.app/examples/routine-basic.txt) and the [Quick Text rules](https://notpro.app/docs/ai/quick-text-syntax.md). Start the first line with `Title: <Workout name>`, for example `Title: Strength and balance`. Follow it with at least one activity. Never rely on inferred titles or Markdown headings. Review any uncertain matches, loads, set counts and side conversions. Continue to the builder and save explicitly. Import inside an existing routine editor is limited to a single routine.
+
+The [grouped example](https://notpro.app/examples/routine-groups-and-nonuniform.txt) ends outside the circuit with three dumbbell bench press sets. The first two use 80 lb total and the third uses 90 lb total.
+
+The [native v1 example](https://notpro.app/examples/native-v1-routine.notprotraining) uses a fictional custom exercise. Its preparation checklist distinguishes an unspecified duration from an explicit zero count. Native files can also carry exact row settings and reference starting loads.
+
+## Multiple routines
+
+Use **Programs → + → Import from Text**. Begin **every** block with its own `Title: <Workout name>` line and use blank lines for readability. The title starts a new routine and resets groups and sections. A blank line alone does not split routines. The [collection example](https://notpro.app/examples/routine-collection.txt) creates two routines, including a two-round circuit in the second.
+
+Use 2–20 routines in a collection. Review the entire batch before confirming. A manual match may also fill compatible unresolved occurrences of the same name. Duplicate titles can cause ambiguity in later name-based links. Choose distinct titles where possible. Native v1 uses `kind` equal to `collection` and one shared activity table.
+
+## Variants of a routine
+
+For [a base with a shorter variant](https://notpro.app/examples/routine-modification.txt), give one named base followed by 1–19 `Modification:` headings. Give each a distinct nonempty name and a complete prescription without another title. The same set, group and checklist syntax applies. All prescriptions share the [document limits](https://notpro.app/docs/ai/validation-and-errors.md).
+
+An omitted base exercise is removed in that variant. The example removes Cable Face Pull and reduces squats to two sets. Review every removal. Unique activity matches can preserve correspondence. Resolve repeated or replaced exercises explicitly.
+
+For exact inheritance, clearing a field, an explicit value equal to its base, or variants of multiple bases, use [native v2](https://notpro.app/examples/native-v2-modification.notprotraining). Its changes refer to the included bases. See [native file rules](https://notpro.app/docs/ai/native-file-format.md).
+
+--------------------------------------------------------------------
+
+Source: https://notpro.app/docs/ai/templates-and-cycles
+Raw Markdown: https://notpro.app/docs/ai/templates-and-cycles.md
+
+# Weekly templates and repeating cycles
+
+A template is a reusable pattern. Saving it leaves the calendar unchanged. Use **Review & schedule** separately to choose an effective date and apply the pattern.
+
+## One week
+
+Start with `Template:` and a name. Follow the [weekly example](https://notpro.app/examples/weekly-template.txt). Use full English weekday headings, optionally ending in a colon, at most once per week. Use one session per line in the intended order. For a day off, omit the day, leave it empty or use `Rest` alone once. Rest creates no session.
+
+Write the session title, then an optional local time, then optional bracketed qualifiers. Omit the time for a flexible session. Use `at 7 am`, `at 5:15 pm` or `at 18:00`. Use a single time without a zone. Bare hours such as `at 6` and ranges are ambiguous.
+
+| Qualifier | Meaning |
+|---|---|
+| `[routine #1]` | Link to the first embedded routine. Numbers start at 1 and ignore saved routines. |
+| `[routine: Strength]` | Resolve a saved or embedded routine by name. Missing or multiple matches need review. |
+| `[no routine]` | Keep the session standalone even if a routine shares its name. |
+| `[category: sport]` | Set one session category explicitly. |
+
+Use at most one routine qualifier and one category. Valid categories are `strength`, `plyometrics`, `sprint`, `sport`, `conditioning`, `mobility`, `recovery` and `other`.
+
+Without a routine qualifier the title can match a unique saved or embedded routine. A linked session defaults to `strength`. A standalone session needs a category or a recognized suggestion such as Tennis → `sport`. Prefer an explicit category and `[no routine]` for standalone sessions. These are labeled slots. They do not carry a separate exercise prescription, checklist or dated appointment.
+
+Put `Routines:` once at the end when embedding [named routines](https://notpro.app/docs/ai/routine-exchange.md). Use only needed routines and reference each by number to prevent collisions. Confirming saves the included routines with the template.
+
+## Repeating cycle
+
+For [a repeating rotation](https://notpro.app/examples/repeating-cycle.txt), put 2–12 nonempty `Week:` labels in order. Every weekday must follow a week heading. Weekday headings may recur in different weeks. An empty labeled week retains its position. Use 1–250 sessions across the entire template. Omit the week heading for a single week.
+
+## Native v3
+
+Use [the v3 cycle](https://notpro.app/examples/native-v3-cycle.notprotraining) for exact week positions and routine references. Native sessions can also include planned minutes, optional status, notes and a modification of the linked routine. See [native fields](https://notpro.app/docs/ai/native-file-format.md). A calendar start, reminder or applied schedule cannot be imported through these files.
+
+--------------------------------------------------------------------
+
+Source: https://notpro.app/docs/ai/program-exchange
+Raw Markdown: https://notpro.app/docs/ai/program-exchange.md
+
+# Draft programs, phases and tracks
+
+Use a program for a training plan with inclusive dates. The [text example](https://notpro.app/examples/program-with-track.txt) links one strength template to a phase and a separate tennis template to an open-ended track. The import creates a new draft, independent tracks and unapplied templates. Activation and calendar scheduling require separate decisions.
+
+## Write the text in this order
+
+Place each template reference under its owner, before starting another section.
+
+1. Start with `Program:` and a name. Supply `Start:` and `End:` as valid `YYYY-MM-DD` dates. The end can equal the start.
+2. Add up to 20 ordered `Phase:` sections. Give each a name and either both dates or `Duration:` followed by a positive whole number and `day`, `days`, `week` or `weeks`. The maximum is 36,400 days or 5,200 weeks. A duration begins at program start or the day after the prior phase ends. Keep phases inside the program in strict order without overlaps. Explicit dates may leave gaps.
+3. Add up to 20 `Track:` sections. Each needs a name, `Start:` and a finite `End:` on or after the start or `End: Open`. Independent tracks can overlap and extend outside program dates. Do not use a duration for a track.
+4. Link owners using `Use template #1` or `Use template: Foundation week`. Without phases the program can own templates. With phases put those references on phases. Tracks can have their own references.
+5. If used, place `Templates:` after the owners, followed by up to 20 [template definitions](https://notpro.app/docs/ai/templates-and-cycles.md). Finish with a single shared `Routines:` section if needed. Omit empty definition sections.
+
+Numbers refer to definition order starting at 1. Use distinct definitions within each owner. Resolve ambiguous names explicitly. Reference every template. Reusing a definition across owners creates independent copies. Quick Text allows up to 250 references and 250 sessions across definitions and again after copying. Shared routine definitions keep one identity across the links.
+
+## When to use native v4
+
+The [native example](https://notpro.app/examples/native-v4-program.notprotraining) assigns a routine directly to the program and phase and applies a modification to the program assignment. It also contains two owned templates. Use v4 for direct assignments, exact changes, objectives, focus, planning notes or richer session options. It allows up to 20 actual templates and 250 sessions in total. See [native ownership and date rules](https://notpro.app/docs/ai/native-file-format.md).
+
+There is no separate `Plan:` format, standalone phase or track document, or import of active calendar events. Use an undated [weekly template](https://notpro.app/docs/ai/templates-and-cycles.md) when dates are unknown.
+
+--------------------------------------------------------------------
+
+Source: https://notpro.app/docs/ai/native-file-format
+Raw Markdown: https://notpro.app/docs/ai/native-file-format.md
+
+# Native Training File Specification (`.notprotraining`, Versions 1–4)
+
+Save one UTF-8 JSON document with the `.notprotraining` extension. Use the schema for its version, then check references and review the import in NotPro.
+
+Use these Draft 2020-12 schemas.
+- [schemas/native-common.schema.json](https://notpro.app/schemas/native-common.schema.json)
+- [schemas/native-v1.schema.json](https://notpro.app/schemas/native-v1.schema.json)
+- [schemas/native-v2.schema.json](https://notpro.app/schemas/native-v2.schema.json)
+- [schemas/native-v3.schema.json](https://notpro.app/schemas/native-v3.schema.json)
+- [schemas/native-v4.schema.json](https://notpro.app/schemas/native-v4.schema.json)
+
+Keep all five schema files together for relative `$ref` links. Supply all required arrays and strings, even when a permitted array or notes field is empty. Use the lowest version that carries the complete prescription.
+
+---
+
+## 1. Root envelope and versions
+
+| Version | `kind` | Root required keys | Optional root keys | Scope |
+|---|---|---|---|---|
+| `1` | `"routine"` (1 routine) or `"collection"` (2–20 routines) | `format`, `version`, `kind`, `activities`, `routines` | *(none)* | Routines only |
+| `2` | `"routine"` (1) or `"collection"` (2–20) | `format`, `version`, `kind`, `activities`, `routines`, `modifications` (1–20) | *(none)* | Routines + exact modification deltas |
+| `3` | `"template"` | `format`, `version`, `kind`, `activities`, `routines` (0–20), `template` | `modifications` (0–20) | One weekly template or repeating cycle |
+| `4` | `"program"` | `format`, `version`, `kind`, `activities`, `routines` (0–20), `program` | `modifications` (0–20) | One draft program with phases, tracks, and templates |
+
+- `format` is always `"notpro.training"`.
+- Version numbering is independent of the exercise catalog version.
+- Canonical authoring should omit absent optional fields (except when an explicit clear is intended inside an override wrapper). Do not add private or vendor extension fields expecting preservation.
+
+---
+
+## 2. Document-wide tables and reference scopes
+
+### Document IDs
+- `activities[].id`, `routines[].id`, and `modifications[].id` are **positive integers** (`>= 1`) unique within their respective top-level arrays. For reproducible round trips, number each table from 1 within each file. Order activities by first use across routine rows, then checklist-only links and variant-only references. Sparse IDs can resolve on import but fail an exact re-encoding check.
+- Every activity defined in `activities` **must be referenced** at least once (by a routine exercise row, a checklist item, or a modification replacement/addition/checklist), and every activity reference must point to an existing entry in `activities`. Unused or dangling activity definitions are rejected.
+- `catalogID` values across `activities` must be unique (a bundled catalog activity cannot appear twice).
+
+### Activity record (`activities[]`)
+
+Include `id`, `name`, `aliases`, `category`, `equipment`, `primaryMuscles`, `secondaryMuscles`, `movementPatterns`, `trackingMetrics`.
+
+Optional fields include `catalogID`, `contexts`, `tags`, `unilateral`, `supportedMetrics`, `convention`, `equipmentConfiguration`, `instructions`.
+
+- **Bundled official activity** · Copy one exercise object from the [Exercise Library](https://notpro.app/exercises-v21.json) and add a positive document `id`. Keep its `catalogID`. Omit `instructions`. Automatic matching on import succeeds only when the recipient's catalog entry has the same `catalogID` and compatible `trackingMetrics`, `supportedMetrics`, `convention`, `equipmentConfiguration`, `unilateral`, and `contexts`.
+- **Custom activity** · Omit `catalogID`. The athlete must supply the custom definition. It may include `instructions` (string). During import review, the athlete chooses to match an existing compatible local activity or create a new local custom activity.
+- Tag fields (`equipment`, `primaryMuscles`, `secondaryMuscles`, `movementPatterns`, and `catalogID`) must match `^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$`.
+
+### Routine record (`routines[]`)
+
+Include `id`, `name` (no leading/trailing whitespace), `notes`, `exercises`, `groups`.
+
+Optional fields include `warmup`, `recovery`.
+
+- **Exercise row (`exercises[]`)**
+  - Include `activity` (document activity ID), `notes`, `sets`.
+  - Optional fields include `restSeconds` (nonnegative seconds), `group` (routine-local group ID), `selectedMetrics` and `measurementConfig`. Supply distinct supported metric keys or omit the selection to inherit `trackingMetrics`.
+- **Target set (`sets[]`)**
+  - Include `kind` (`"working"` or `"warmUp"`), `measurements` (array of `{ "key", "value", "canonicalUnit", "isReference"? }`).
+  - Optional fields include `restSeconds` (nonnegative seconds).
+  - For a reference starting load use `isReference` set to `true` on that measurement. Omit the flag for ordinary prescribed targets. Never substitute a past result. Each measurement key must be unique in its set and included in the active metrics. Canonical units are mandatory and validated against each metric key (see [Catalog and Measurement Reference](https://notpro.app/docs/ai/catalog-and-measurements.md)).
+- **Group (`groups[]`)**
+  - Include `id` (positive integer unique within this routine).
+  - Optional fields include `kind` (`"superset"` or `"circuit"`), `name`, `roundRestSeconds`, `acceptedUnequalCounts`, `classificationUnknown`.
+  - Every group ID must be referenced by **at least 2** exercise rows in the same routine, and every row `group` must exist in `groups`. An ID-only group (with `kind` and all other optional fields omitted) represents a legacy superset.
+- **Checklist (`warmup` / `recovery`)**
+  - Include `name`, `description`, `category`, `notes`, `activities` (non-empty array).
+  - Optional fields include `role` (defaults to `"warmup"`, specify `"recovery"` for recovery), `targetDuration` (nonnegative seconds).
+  - Each item requires `name`, `kind` (`"checklist"`, `"repetitions"`, or `"duration"`), `notes`, and optionally `activity` (document activity ID), `repetitions` (integer `>= 0`, only when `kind == "repetitions"`), and `duration` (number `>= 0` seconds, only when `kind == "duration"`). Omitting `repetitions` or `duration` on a `repetitions`/`duration` item leaves the target optional. `0` is explicit.
+
+### Adaptive measurement configuration (`measurementConfig`)
+This optional object can appear on an exercise row or inside a modification override.
+- `implementCount` (optional) · `1` or `2`.
+- `resistanceEntryMode` (required) · `"perImplement"`, `"totalExternal"`, `"displayed"`, `"nominal"`, `"addedOnly"`, `"assistance"`, `"unknown"`, `"none"`.
+- `repetitionConvention` (required) · `"standard"`, `"perSide"`, `"alternatingTotal"`, `"separateSide"`, `"unknown"`.
+- `sideExecution` (required) · `"bothSidesInOneSet"`, `"separateSets"`, `"notApplicable"`, `"unknown"`.
+- `origin` (required) · `"explicitAthlete"`, `"inheritedModification"`, `"inheritedRoutine"`, `"inheritedExerciseDefault"`, `"importedConfirmed"`, `"legacyAssumed"`, `"unknown"`.
+
+Use compatible combinations.
+- `standard` cannot pair with `bothSidesInOneSet` or `separateSets`.
+- `perSide` cannot pair with `separateSets` or `notApplicable`.
+- `separateSide` cannot pair with `bothSidesInOneSet` or `notApplicable`.
+- `alternatingTotal` cannot pair with `separateSets`.
+
+For a two-dumbbell row, preserve the catalog definition and set `implementCount` to 2. Use `perImplement` for the kg value of one dumbbell and `totalExternal` for the combined kg value. Use the confirmed counting and side settings. Configuration validation alone cannot establish what the athlete intended.
+
+## 3. Version 2 — Reusable modifications
+
+Version 2 requires a non-empty `modifications` array (1–20 deltas). Each patch must reference its own base.
+- Include `id` (unique positive int), `base` (document routine ID), `name`, `icon` (`"slider.horizontal.3"`, `"bolt"`, `"leaf"`, `"clock"`, `"suitcase"`, `"dumbbell"`), `exercises` (patches), `additions` (new rows).
+- Optional fields include `order` (array of row ordinals), `warmup` (override), `recovery` (override), `groups` (override).
+
+An exercise patch needs `row`, `omitted`, `addedSets` and `sets`. A changed base set needs `set` and a `measurements` dictionary keyed by metric. Each new set needs a fresh `id` and its `target`. See the shared schema for optional changes.
+
+### Override wrapper semantics (`{"value": ...}`)
+Fields that distinguish **inherit** from **explicit clear** use an override wrapper.
+- **Omit the property** -> inherit from the base routine.
+- **`{"value": null}`** -> explicitly clear the inherited value (for example, `"rest": { "value": null }` clears a 90-second base rest).
+- **`{"value": <newValue>}`** -> explicitly override with `<newValue>`.
+- Setting `"rest": null` (without the wrapper) does **not** encode an explicit clear. It is treated as absent/inherited.
+
+### Delta ordinal scoping
+Count positions within each modification delta.
+- **Base row ordinals** · `1...N` following the base routine's `exercises` array order. New rows in `additions` must use ordinals `> N` (unique).
+- **Base set ordinals** · `1...S` running sequentially across all base `exercises[].sets[]`. New sets in `addedSets` and `additions[].sets` must use ordinals `> S` (unique).
+- **Group ordinals** · `1...G` following the base routine's `groups` array order. New groups introduced by the modification use ordinals `> G`.
+- Each `ExercisePatch.row` must target a base row (`1...N`), and each `SetPatch.set` must target a base set belonging to that specific row.
+
+---
+
+## 4. Version 3 — Weekly templates and repeating cycles
+
+Version 3 (`"kind": "template"`) adds a `template` object.
+- Include `name`, `summary`, `notes`, `sessions` (1–250 items for standalone v3).
+- Omit `weeks` for a single week. The decoder accepts 1–12 labels. Use 2–12 for a repeating cycle.
+- For each session in `sessions[]`
+  - Include `weekday` (`1` = Sunday ... `7` = Saturday), `title`, `category` (`strength`, `plyometrics`, `sprint`, `sport`, `conditioning`, `mobility`, `recovery`, `other`), `notes`.
+  - Omit `minuteOfDay` for flexible time. Omit `routine` and `modification` for a standalone session. Only `optional` set to true marks a session optional.
+  - Optional fields include `week` (1-based index into `weeks`, **must be present if and only if `weeks` is present**), `minuteOfDay` (`0–1439` local wall time, no UTC offset), `plannedMinutes` (`0–1440`), `optional` (`true`/`false`), `routine` (document routine ID), `modification` (document modification ID belonging to that `routine`).
+- Every entry in top-level `routines` and `modifications` must be referenced by at least one session in standalone v3.
+
+---
+
+## 5. Version 4 — Training programs
+
+Version 4 (`"kind": "program"`) adds `"program"` with these fields.
+- `program` (single `Period` object) and `phases` (0–20 ordered `Period` objects)
+  - Include `name`, `dates`, `summary`, `objective`, `notes`, `focus` (distinct array from `strength`, `power`, `speed`, `conditioning`, `durability`, `mobility`, `skill`, `recovery`, `competitionPreparation`).
+  - Optional fields include `routine` (document routine ID), `modification` (document modification ID belonging to that `routine`).
+  - Use a `dates` object for each period.
+    - Always include `weeks` (integer 1–5,200) even in dates mode. Use civil dates with integer year, month and day.
+    - `"dates"` mode requires `start` and `target` (`target >= start`).
+    - `"weeks"` mode computes inclusive end as `start + weeks * 7 - 1` days (`target` must be omitted).
+    - Because programs and owned phases require finite bounds during draft validation, always supply `start` and set `mode` to `"dates"` or `"weeks"`. The schema also lists `"open"`, which fails draft review.
+    - Phases must fall within the program's bounds and cannot overlap.
+- `tracks` (0–20 `Track` objects)
+  - Include `name`, `start` (civil date), `notes`.
+  - Optional fields include `end` (civil date `>= start`). Omit it for an open-ended track.
+- `templates` (0–20 `ProgramTemplate` objects)
+  - Choose exactly one owner key, `"period"` (`1` = program, `2..N+1` = phase `1..N`) **or** `"track"` (`1..M` = track `1..M`).
+  - Use `prescription` for the v3 template object. Embedded templates may have zero sessions. The total across templates cannot exceed 250.
+- Every entry in top-level `routines` and `modifications` must be referenced by at least one period or template session.
+
+---
+
+## 6. Document limits
+
+| Limit | Maximum |
+|---|---|
+| File size | 1 MiB (`1,048,576` bytes), UTF-8, no embedded NUL (`0x00`) bytes |
+| JSON container nesting depth | 32 levels |
+| Routines | 20 |
+| Activities table (`activities[]`) | 500 |
+| Aggregate prescription entries (routine rows + checklist items + modification patches + additions) | 500 |
+| Aggregate prescribed sets (routine sets + modification added/patched sets) | 1,000 |
+| Modifications | 20 |
+| Standalone v3 sessions / v4 aggregate sessions | 250 |
+| v4 phases / tracks / templates | 20 each |
+
+Keep files limited to prescriptions. Exclude results, private data, local identifiers, artwork, reminders and applied schedules.
+
+---
+
+## 7. Validated examples
+
+- [examples/native-v1-routine.notprotraining](https://notpro.app/examples/native-v1-routine.notprotraining)
+- [examples/native-v2-modification.notprotraining](https://notpro.app/examples/native-v2-modification.notprotraining)
+- [examples/native-v3-cycle.notprotraining](https://notpro.app/examples/native-v3-cycle.notprotraining)
+- [examples/native-v4-program.notprotraining](https://notpro.app/examples/native-v4-program.notprotraining)
+
+--------------------------------------------------------------------
+
+Source: https://notpro.app/docs/ai/catalog-and-measurements
+Raw Markdown: https://notpro.app/docs/ai/catalog-and-measurements.md
+
+# Exercise Library and measurements
+
+[Download the Exercise Library (JSON)](https://notpro.app/exercises-v21.json) · 652 exercises and 611 alternate names. The file contains `catalogVersion` and `exercises`. Use it as a lookup table. Import only the activities needed by the prescription.
+
+## Match a movement
+
+- **Quick Text** uses the exercise `name` or a listed alias. Prefer the canonical name and preserve unfamiliar movements for review. Matching normalizes case, accents, punctuation, some plurals and abbreviations such as DB, KB, BB and RDL. A unique exact match can resolve automatically. Local custom exercises may introduce ambiguity. Suggestions need confirmation.
+- **Native JSON** uses one copy of the matching record plus a unique positive integer `id` assigned within the document, starting at 1. Keep `catalogID` unchanged. Use the integer in exercise rows and linked checklist items. Never use the array position as a stable identity.
+- Preserve the ordered `trackingMetrics`, `convention`, equipment and `unilateral` exactly. An absent `unilateral` means unspecified. Keep the authored `contexts` (main, warmup, recovery), tags and optional metric and equipment fields. Import checks the default metric order, convention, effective equipment configuration and unilateral value for equality. The recipient must support all requested activity metrics and contexts.
+- Exercise categories are `strength`, `core`, `power`, `plyometrics`, `speed`, `mobility`, `cardio`, `durability` and `recovery`. Only custom activities can also use `uncategorized`. [Session categories](https://notpro.app/docs/ai/templates-and-cycles.md) are a separate list.
+
+## Athletic power and stability
+
+For **Kettlebell Alternating Rotational Lunge**, use one kettlebell and count each leg separately. Example
+
+```text
+Kettlebell Alternating Rotational Lunge - 2 x 6 reps per side @ 8 kg /kb
+```
+
+The [athletic example](https://notpro.app/examples/routine-athletic-power.txt) includes four exercises. Each target applies to each side.
+
+| Exercise | How to read the example |
+|---|---|
+| Explosive Plank to Single-Arm Medicine Ball Hold | Count repetitions. The ball supports the hand, so omit its weight. |
+| Half-Kneeling Rotational Medicine Ball Slam | Use the mass of the ball as the load. The standing variation has a different identity. |
+| Single-Leg Kettlebell RDL to Knee Drive | Use `/kb` for the weight of the single kettlebell. |
+| Single-Arm High Plank Hold | Use `15 sec per side` for two timed sides in one set. |
+
+For example, the alias `Kettlebell RDL Knee Drive` matches the kettlebell row. The bodyweight and dumbbell versions have different catalog IDs. `Standing Rotational Medicine Ball Slam` maps to the existing `Rotational Medicine Ball Slam`.
+
+## Select measurements
+
+`trackingMetrics` gives the ordered defaults. The available list starts with these, appends other `supportedMetrics` in order, then adds `rpe` and `rir` if missing. If `supportedMetrics` is absent, use the registry below in table order for the extra keys. Remove duplicates while preserving order. Availability alone does not establish that a measurement makes sense for this movement.
+
+Quick Text adds recognized metrics to defaults. Prefer default reps or duration. If the exercise supports one of these through the registry fallback alone, explicitly request it with `Record reps` or `Record duration`. Each set contributes its requested metrics. Native `selectedMetrics` replaces the default selection when present. Include every measured key.
+
+| Native key | Exact canonical unit | Quick Text dose or continuation |
+|---|---|---|
+| `load` | `kg` | Append `@` and mass in kg or lb |
+| `reps` | `count` | Whole reps, steps or sequences |
+| `assistance` | `kg` | Append a mass with `assisted` |
+| `duration` | `seconds` | Duration in sec or min |
+| `boxHeight` | `m` | `Box height - 50 cm` |
+| `rpe` | `0–10` | `RPE 8` inline or `RPE - 8` |
+| `rir` | `count` | `RIR 2` inline or `RIR - 2` |
+| `distance` | `m` | Dose or `Distance - 20 m` in m, km, ft, yd or mi |
+| `jumpHeight` | `m` | `Jump height - 40 cm` |
+| `groundContactTime` | `seconds` | `Ground contact time - 180 ms` or seconds |
+| `sprintTime` | `seconds` | `Sprint time - 5 s` |
+| `contacts` | `count` | Whole contacts or `Contacts - 5` |
+| `RSI` | `m/s` | `RSI - 2.1 m/s` |
+| `jumpDistance` | `m` | `Jump distance - 2 m` |
+| `throwDistance` | `m` | `Throw distance - 2 m` |
+| `speed` | `m/s` | `Speed - 18 km/h`, m/s, kph or mph |
+| `power` | `W` | `Power - 350 W` |
+
+Use m, cm, ft or in for box, jump and throw measurements. Native values must be finite and nonnegative. Counts are whole numbers. RPE is at most 10 and its unit contains an en dash (U+2013). Preserve the uppercase `RSI` key. Omit unknown values. A zero load or zero rest is explicit.
+
+## Weight and equipment
+
+Read `convention.weight` and `convention.implements` together. `implements` counts implements moving together. A variable `equipmentConfiguration` lists allowed counts. A fixed one gives one count. If absent, dumbbell and kettlebell conventions use the fixed convention count. Other conventions have no implement selector by default.
+
+| Weight convention | How to give the load |
+|---|---|
+| `none` | Omit resistance. |
+| `total` | Give the whole external weight, e.g. `@ 60 kg`. |
+| `dumbbell` or `kettlebell` | Use `/db` or `/kb` for one implement, or `total` for the combined mass. `each`, `per hand` and `/hand` also give the individual weight. |
+| `displayed` | Give the machine or cable reading. |
+| `nominal` | Give bar plus plates with `nominal`. |
+| `added` | Use `added` for external weight or `assisted` for compatible assistance. Never prescribe both positive in one set. |
+| `assistance` | Give assistance weight with `assisted`. |
+
+**Two dumbbells** · `Dumbbell Bench Press - 3 x 8 reps @ 40 lb/db` and `Dumbbell Bench Press - 3 x 8 reps @ 80 lb total` give the same resistance. NotPro keeps the stated load in its chosen mode, converting lb to kg. In a [native configuration](https://notpro.app/docs/ai/native-file-format.md) set `implementCount` to 2 and use `perImplement` for the individual kg value or `totalExternal` for the combined kg value. Keep the catalog definition unchanged.
+
+**Equipment count** · For a variable exercise give the count after the qualifier, such as `Dumbbell Bulgarian Split Squat - 2 x 5 reps per side @ 30 kg total (2 db)` or `@ 30 kg/db (1 db)`. Use `(1 kb)` or `(2 kb)` for kettlebells. A variable combined weight requires the count. A per-implement value defaults to the catalog count. For a fixed single implement, `total` alone needs confirmation. Use `total (1 db)` when one dumbbell is certain. Keep the same mode and count on every loaded set in a row. Ask before choosing an unclear mode or count.
+
+## Counting and timed sides
+
+Use `convention.counting` to interpret the target. `standard` uses the stated count, `perSide` applies it to each side, `alternatingTotal` counts both sides together and `separate` represents one side per set. The unilateral flag alone cannot select a count.
+
+On uniform targets, numbered sets and comma lists, `per side` on an alternating-total movement or an even `total` on a per-side movement requires confirmation to double or halve the count. Odd totals cannot split evenly. Review each proposed change. For Dead Bug, sets of 8 and 5 reps per side become 16 and 10 alternating reps after confirmation. Counts already in the correct convention stay unchanged.
+
+For paired timing, use an exercise with per-side counting and a duration target followed by `per side`. One set covers both sides. Omitting the cue on a plain timed target requests one duration. For explicit native paired timing use `perSide` with `bothSidesInOneSet` and `origin` set to `importedConfirmed` after confirmation. A checklist item records the cue as text.
+
+--------------------------------------------------------------------
+
+Source: https://notpro.app/docs/ai/validation-and-errors
+Raw Markdown: https://notpro.app/docs/ai/validation-and-errors.md
+
+# Check a NotPro import
+
+Compare the preview with the original plan before saving. Check for missing instructions even if the plan opens without errors.
+
+## Limits for one document
+
+| Scope | Quick Text | Native training file |
+|---|---|---|
+| Encoding and size | 100,000 UTF-8 bytes | 1,048,576 UTF-8 bytes, no NUL bytes, at most 32 container levels |
+| Routines | 1–20, or 0 embedded when unnecessary | 1–20 in v1/v2, 0–20 in v3/v4 |
+| Activity entries including checklist items | 500 | 500 including modification patches and additions, plus a separate cap of 500 activity definitions |
+| Prescribed sets | 1,000 including variants | 1,000 including added and patched sets |
+| Variations | One base plus up to 19 complete variants | Up to 20 deltas, at least one in v2 |
+| Template | 1–250 sessions, no week heading or 2–12 labeled weeks | v3 requires 1–250 sessions. Omit weeks or use 1–12 labels. |
+| Program | 20 phases, 20 tracks, 20 template definitions, 250 references, 250 sessions including reused copies | 20 phases, 20 tracks, 20 owned templates, 250 sessions across them |
+
+For text keep the main prescription within 1,024 characters and the exercise with continuations within 4,096 UTF-8 bytes. Keep each uniform count or group round count within 1–100. Count all embedded routines toward the same document limits. Split oversized imports at complete object boundaries and preserve dependencies.
+
+## Before confirming
+
+1. Compare the number and order of routines, exercises, sets and groups. Check each round count, warm-up set, rest interval, checklist and note. Compare variant removals against the base.
+2. Check names and equipment in the [Exercise Library](https://notpro.app/exercises-v21.json). Resolve suggestions explicitly. Confirm kg versus lb, load per implement versus combined weight, and whether counts or durations apply to each side.
+3. Check each field and unit against the [measurement table](https://notpro.app/docs/ai/catalog-and-measurements.md). A missing value and zero have different meanings. Use `0–10` with an en dash for native RPE.
+4. Check session order, flexible versus fixed times, routine links, standalone activities, empty weeks, period boundaries and template owners. Confirm the planned dates separately when applying a schedule.
+5. For native JSON, use the versioned [schemas](https://notpro.app/docs/ai/native-file-format.md) and then the app review. A structurally valid file can still have dangling IDs, incompatible activities or overlapping phases.
+
+## Inputs to correct first
+
+- After `3 x 5 reps`, append `Set 4` or rewrite all sets individually. Overlaps and gaps need correction. Put warm-ups first.
+- If two targets for one metric disagree, remove the shared value or correct the conflicting set. Equivalent supported units merge. Keep one round rest per group.
+- Keep checklist items to a name, count or duration. Move distance, contacts and other measurements to Main Training.
+- Check each side conversion. An odd total cannot split evenly. Separate mixed timing modes or different load modes into distinct rows. Use [equipment counts](https://notpro.app/docs/ai/catalog-and-measurements.md) for variable implements.
+- Ask the athlete to resolve ranges, failure targets, AMRAP, EMOM, percentage formulas, drop-set rules, nested groups or progression instructions. There is no structured exchange for those rules. Keep any unresolved detail outside the import and explain it.
+- Leave completed attempts, personal records, private identifiers, reminders and live calendar dates out of prescriptions. Some single-routine input recognizes attempts, but they are outside the portable format and block collections and embedded routines. Spreadsheet files and free-form JSON are outside these formats.
+
+--------------------------------------------------------------------

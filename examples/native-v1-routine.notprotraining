@@ -1,0 +1,67 @@
+{
+  "format": "notpro.training",
+  "version": 1,
+  "kind": "routine",
+  "activities": [
+    {
+      "id": 1,
+      "name": "Example tempo squat",
+      "aliases": [],
+      "category": "strength",
+      "equipment": [],
+      "primaryMuscles": [],
+      "secondaryMuscles": [],
+      "movementPatterns": [],
+      "trackingMetrics": [
+        "reps"
+      ],
+      "instructions": ""
+    }
+  ],
+  "routines": [
+    {
+      "id": 1,
+      "name": "Tempo strength",
+      "notes": "",
+      "exercises": [
+        {
+          "activity": 1,
+          "notes": "Controlled tempo.",
+          "restSeconds": 90,
+          "sets": [
+            {
+              "kind": "working",
+              "measurements": [
+                {
+                  "key": "reps",
+                  "value": 6,
+                  "canonicalUnit": "count"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "groups": [],
+      "warmup": {
+        "name": "Preparation",
+        "description": "",
+        "category": "general",
+        "notes": "",
+        "activities": [
+          {
+            "name": "Easy movement",
+            "kind": "duration",
+            "notes": ""
+          },
+          {
+            "name": "Technique rehearsal",
+            "kind": "repetitions",
+            "notes": "",
+            "repetitions": 0
+          }
+        ]
+      }
+    }
+  ]
+}

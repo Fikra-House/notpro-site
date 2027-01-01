@@ -1,0 +1,11 @@
+Template: Practice week
+Monday
+Tennis at 18:00 [category: sport] [no routine]
+Wednesday
+Gym at 7 am [routine #1]
+Sunday
+Rest
+
+Routines:
+Title: Strength
+Barbell Back Squat - 3 x 5 reps @ 60 kg

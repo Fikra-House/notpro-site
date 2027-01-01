@@ -1,0 +1,25 @@
+Program: Spring training
+Start: 2027-03-01
+End: 2027-04-25
+
+Phase: Foundation
+Duration: 8 weeks
+Use template #1
+
+Track: Club practice
+Start: 2027-03-03
+End: Open
+Use template #2
+
+Templates:
+Template: Foundation week
+Monday
+Gym at 7 am [routine #1]
+
+Template: Club week
+Wednesday
+Tennis at 18:00 [category: sport] [no routine]
+
+Routines:
+Title: Strength
+Barbell Back Squat - 3 x 5 reps @ 60 kg

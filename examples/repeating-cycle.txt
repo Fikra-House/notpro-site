@@ -1,0 +1,9 @@
+Template: Two-week rotation
+Week: Build
+Monday
+Gym at 7 am [routine #1]
+Week: Recovery
+
+Routines:
+Title: Strength
+Barbell Back Squat - 3 x 5 reps @ 60 kg
